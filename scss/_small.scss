@@ -882,7 +882,8 @@ figure img {
     margin-bottom: 0;
 }
 
-.proto__button {
+.proto__button,
+.deck__button {
     padding: 0.45rem 0.85rem;
     border: 0;
     border-radius: 6px;
@@ -911,4 +912,41 @@ figure img {
         background: $accent;
         color: $paper;
     }
+}
+
+/*
+ * The pitch deck. Without JavaScript it is a plain list of slides, one under another, which
+ * reads perfectly well. js/deck.js turns it into one slide at a time with the controls below,
+ * styled the same as the prototype's so the two steppers on the site look like one thing.
+ */
+.deck__slides {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.deck__slide img {
+    border: 1px solid $rule;
+    border-radius: 4px;
+}
+
+.deck__controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 0.85rem;
+}
+
+// Even figures, so "Slide 1 of 7" and "Slide 7 of 7" are the same width and the buttons stay put
+.deck__count {
+    min-width: 7.5em;
+    color: $inkSoft;
+    font-family: $uiFont;
+    font-size: 0.9375rem;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
 }
